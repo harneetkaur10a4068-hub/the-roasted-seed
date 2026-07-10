@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee House</title>
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f5f2;
+    color:#333;
+}
+
+header{
+    background:#4b2e2e;
+    color:white;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+}
+
+nav ul li a:hover{
+    color:#f7c873;
+}
+
+.toggle-btn{
+    background:#f7c873;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:60px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin:20px 0;
+}
+
+
+.btn{
+    background:#f7c873;
+    color:black;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:25px;
+    font-weight:bold;
+}
+ button:hover {
+    background-color: #61510b;
+    color:white;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#4b2e2e;
+}
+
+.about{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:500px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+.about-text{
+    flex:1;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.menu-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.menu-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.menu-card h3{
+    margin:15px 0;
+}
+
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:10px;
+    height:250px;
+    object-fit:cover;
+    transition: 0.5s;
+}
+.gallery img:hover{
+    transform: scale(1.06) rotate(5deg);
+    
+}
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.review{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact form{
+    max-width:600px;
+    margin:auto;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.contact button{
+    background:#4b2e2e;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    cursor:pointer;
+    border-radius:5px;
+}
+.contact:hover{
+    background: #8b6113;
+}
+
+footer{
+    background:#4b2e2e;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.dark{
+
+background:#111;
+
+color:white;
+
+}
+
+.dark header{
+
+background:black;
+
+}
+
+.dark footer{
+
+background:black;
+
+}
+
+.dark .menu-card{
+
+background:#222;
+
+color:white;
+
+}
+
+.dark .review{
+
+background:#222;
+
+color:white;
+
+}
+
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:40px;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+body{
+    text-align: center;
+    font-family: arial;
+    background: #f5e6d3;
+}
+button{
+    padding: 12px 25px;
+    background: rgb(37, 5, 5);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+}
+</style>
+</head>
+
+<body>
+    <div id="menuData" class="menu-grid"></div>
+    
+
+<header>
+<nav>
+<div class="logo">☕ THE ROASTED SEED</div>
+<button onclick="placeholder()">order coffee</button>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+<button class="toggle-btn" onclick="toggleMode()">
+🌙 Dark Mode
+</button>
+</ul>
+
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Fresh Coffee Everyday</h1>
+<p>Experience the rich aroma and taste of premium coffee.</p>
+<a href="#menu" class="btn">Explore Menu</a>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+<img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800">
+
+<div class="about-text">
+<h2>Welcome to Coffee House</h2>
+<br>
+<p>
+We serve freshly brewed coffee made from premium beans sourced
+from around the world. Our mission is to provide a cozy atmosphere
+where coffee lovers can enjoy exceptional drinks and delicious snacks.
+</p>
+</div>
+</div>
+</section>
+
+<section id="menu">
+
+<h2 class="section-title">Our Menu</h2>
+
+<div id="menuData" class="menu-grid"></div>
+
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600">
+<h3>Espresso</h3>
+<p>RS-150</p>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1494314671902-399b18174975?w=600">
+<h3>Cappuccino</h3>
+<p>RS-200</p>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+<h3>Latte</h3>
+<p>RS-420</p>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600">
+<h3>Mocha</h3>
+<p>RS-200</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="section-title">Gallery</h2>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700">
+<img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=700">
+<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700">
+</div>
+</section>
+
+<section id="reviews">
+<h2 class="section-title">Customer Reviews</h2>
+
+<div class="reviews">
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Best coffee in town. Amazing atmosphere and friendly staff.</p>
+<br>
+<b>- John</b>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Excellent coffee quality and beautiful interior design.</p>
+<br>
+<b>- Emma</b>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<p>Highly recommended for coffee lovers. Great service.</p>
+<br>
+<b>- Michael</b>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact">
+
+<form id="contactForm">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="5" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Coffee House | All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+// This handles your contact message form submission
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Thank you! Your message has been sent.");
+    this.reset();
+});
+
+// This handles your "order coffee" button click!
+async function placeholder() {
+    try {
+        console.log("Sending order request to backend...");
+        const response = await fetch("http://localhost:12346/order", { method: "POST" });
+        
+        if (!response.ok) {
+            throw new Error("Server responded with status " + response.status);
+        }
+
+        const data = await response.text();
+        
+        // This creates the popup alert window with your backend's message!
+        alert("Response from Server: " + data);
+        console.log("Response data:", data);
+
+    } catch (error) {
+        // We show an alert instead of wiping out your beautiful menu!
+        alert("Error: Could not connect to the Java backend. Make sure App.java is running!");
+        console.error("Order failed:", error);
+    }
+}
+</script>
+
+
+</body>
+</html>

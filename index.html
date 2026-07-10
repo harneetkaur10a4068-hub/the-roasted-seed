@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <STYLE>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right,rgb(99, 7, 7), rgb(98, 55, 55));
+        }
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .login-form{
+            width: 450px;
+            background: rgb(110, 39, 39);
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(61, 34, 34, 0.25);
+        }
+        .login-form h2{
+            text-align: center;
+            margin-top: 10px;
+            color: rgb(238, 129, 71);
+        }
+        .login-form input{
+            width: 200px;
+            padding: 5px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border:1px solid #120801;
+        }
+        .login-form button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: rgb(36, 14, 0);
+            color: rgb(245, 240, 240);
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .login-form button:hover{
+            background-color: rgb(181, 131, 57);
+        }
+        .login-form scan{
+            text-decoration: underline;
+            font-size: medium;
+        }
+        .signup{
+            margin-left: 130px;
+        }
+        .login-form scan:hover{
+            color: rgb(144, 109, 72);
+        }
+        .main{
+            display: flex;
+            width: 100%;
+            min-height: 95vh;
+            background: linear-gradient(to right,rgb(96, 38, 38),rgb(206, 177, 177));
+            align-items: center;
+            /* justify-content: center;*/
+            justify-content: space-around;
+        }
+    </STYLE>
+</head>
+<body>
+    <div class="main">
+        <section class="login-form">
+            <h2>LOGIN</h2>
+            <form id="loginform" class="">
+                <input type="email" placeholder="enter your email address" required>
+                <input type="password" placeholder="password" required>
+                <div>
+                <scan>forgot password? </scan>
+                <scan class="signup" onclick="window.location.href='signup.html'">create an accout?</scan>
+                </div>
+                <button type="submit" class="login-btn" onclick="window.location.href='website.2 .html'">login</button>
+
+            </form>
+        </section>
+    </div>
+</body>
+</html>
